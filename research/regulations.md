@@ -96,6 +96,8 @@ Above the limit: connect to the sewer if reasonable, otherwise apply for a permi
 - how it should be maintained, plus the manual if there is one
 - maintenance records, if they exist
 
+Conveyancing (not a regulation, but used on the selling page): the seller fills in the Law Society's property information form (TA6, 6th edition 2025), which asks how the property is drained, including septic tank or cesspool. The buyer can rely on the answers. Source: https://www.lawsociety.org.uk/topics/property/ta6-6th-edition-explanatory-notes (checked 28 Nov 2026).
+
 ## 10. Maintenance
 
 - Maintain to the manufacturer's instructions.

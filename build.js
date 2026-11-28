@@ -272,7 +272,7 @@ ${sectionsHtml(s.sections)}
 ${faqHtml(s.faqs)}
 ${relatedHtml(rel(s.related))}
 </div>
-${ctaBand()}`;
+${ctaBand(s.cta)}`;
   const schema = [{
     '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.keyword,
     provider: { '@id': L.abs('/#business') }, areaServed: areas.map(a => a.name), url: L.abs(pth),

@@ -154,10 +154,11 @@ module.exports = [
   {
     slug: 'selling-a-house-with-a-septic-tank',
     keyword: 'selling a house with a septic tank',
-    title: 'Selling a House with a Septic Tank | Somerset & Dorset',
-    description: 'Selling a house with a septic tank in Somerset or Dorset? What the rules say, what buyers ask, the written notice you must give, and how to avoid delays.',
+    title: 'Selling a House with a Septic Tank: Seller\'s Checklist | Somerset',
+    description: 'Selling a house with a septic tank? The written notice you must give, what buyers ask, a step-by-step checklist, and how a pre-sale survey keeps your sale on track.',
     h1: 'Selling a house with a septic tank',
-    lead: 'A septic tank should not stop a sale. But a non-compliant one, or one with no paperwork, can slow it down or knock the price. Here is what the rules say and how we help sellers, buyers and agents.',
+    lead: 'A septic tank should not stop a sale. But a non-compliant one, or one with no paperwork, can slow it down or knock the price. Here is what the rules say, a checklist to work through before you list, and how we help. The rules here are for England.',
+    cta: 'Selling soon? Get your septic tank checked first',
     glance: [
       ['Buyer will ask', 'Where it discharges, and is it compliant?'],
       ['You must give', 'A written description of the system'],
@@ -165,7 +166,7 @@ module.exports = [
       ['Fast route', 'Survey, quote and plan within days'],
     ],
     sections: [
-      { h2: 'What the rules say about selling', html: `
+      { h2: 'What the rules say about selling', fig: { src: 'before-after.svg', alt: 'Before: an old septic tank sending dirty liquid into a ditch, marked not allowed. After: a new treatment plant sending clean water to a flowing stream, marked allowed.', caption: 'The problem buyers\' solicitors look for: a septic tank that empties into a ditch or stream.' }, html: `
 <p>Under the general binding rules, when you sell a property with a septic tank or treatment plant you <strong>must tell the buyer in writing</strong> that a sewage discharge is in place. The written note must include:</p>
 <ul>
 <li>a description of the treatment system and drainage system</li>
@@ -174,7 +175,22 @@ module.exports = [
 <li>how it should be maintained, and the maintenance manual if you have one</li>
 <li>maintenance records, if you have them</li>
 </ul>
-<p>If the septic tank discharges to a watercourse, it has to be replaced or upgraded. GOV.UK says the buyer and seller should agree who will be responsible for the work, as a condition of sale.</p>` },
+<p>If the septic tank discharges to a watercourse (a stream, river or ditch), it has to be replaced or upgraded. GOV.UK says the buyer and seller should agree who will be responsible for the work, as a condition of sale.</p>
+<p>In England you do not need to register a septic tank or treatment plant that meets the general binding rules. Wales and Scotland have their own rules and registration schemes, so check with Natural Resources Wales or SEPA if you are selling there.</p>` },
+      { h2: 'A seller\'s checklist: before you list', html: `
+<p>Work through these before your house goes on the market. Each one is a question the buyer's solicitor is likely to ask, so having the answers ready keeps the sale moving.</p>
+<ol class="steps">
+<li><strong>Find out what you have.</strong> A septic tank, a sewage treatment plant or a cesspit? A treatment plant usually has an electric air pump and a control box nearby. A cesspit has no outlet at all. Our <a href="/septic-tank-checker/">1-minute checker</a> and <a href="/how-it-works/">how it works</a> diagrams can help.</li>
+<li><strong>Find where it discharges.</strong> Look for a pipe coming out into a ditch or stream bank, or a patch of extra-green or soggy grass (often a drainage field or soakaway). A septic tank that empties into a stream, river or ditch must be upgraded.</li>
+<li><strong>Gather the paperwork.</strong> Building regulations approval, emptying receipts (sludge must be taken by a registered waste carrier), service records, and the maker's manual. Copies are fine. If you have none, say so: a survey can fill the gaps.</li>
+<li><strong>Check whether it is shared or outside your boundary.</strong> If neighbours share it, or the tank or drainage field is on someone else's land, look in your deeds for a written agreement or rights to use and maintain it. Ask your solicitor early if you can't find one.</li>
+<li><strong>Get a pre-sale survey if you are unsure.</strong> A written report from <strong>${gbp(p.surveyFrom)}</strong> answers the buyer's questions before they are asked. See <a href="/septic-tank-survey/">septic tank surveys</a>.</li>
+<li><strong>If work is needed, get a fixed written quote.</strong> A real figure lets you and the buyer agree who pays, or agree a price reduction, without a guess holding things up.</li>
+<li><strong>Prepare the written notice for the buyer.</strong> The description, locations, changes, maintenance and records listed above.</li>
+</ol>` },
+      { h2: 'The property information form', html: `
+<p>Your solicitor or conveyancer will ask you to fill in a property information form (in England and Wales this is usually the Law Society's TA6). It asks how the property is drained, including whether it has a septic tank or cesspool.</p>
+<p>The buyer can rely on your answers, so give accurate ones. If you don't know something, say you don't know rather than guess. A survey report is an easy way to answer these questions properly.</p>` },
       { h2: 'What the buyer and their solicitor will ask', html: `
 <ul>
 <li>Is it a septic tank, a treatment plant or a cesspit?</li>
@@ -185,6 +201,14 @@ module.exports = [
 <li>Is it inside your boundary? If not, are there rights to access and maintain it?</li>
 </ul>
 <p>Mortgage lenders may also want answers. Having them ready avoids weeks of back and forth.</p>` },
+      { h2: 'If it needs replacing: your choices', html: `
+<p>If the septic tank does need upgrading, the buyer and seller agree how to handle it. The usual options are:</p>
+<ul>
+<li><strong>The seller does the work before completion.</strong> The buyer gets a compliant system and the paperwork. This needs enough time before your completion date.</li>
+<li><strong>The price is reduced by the cost of the work.</strong> A fixed written quote gives you both a real figure to agree on.</li>
+<li><strong>The buyer does the work after completion.</strong> This is agreed as a condition of sale. The rules still expect it to be put right as soon as possible, with plans in place, usually within 12 months.</li>
+</ul>
+<p>For typical prices, see the <a href="/septic-tank-replacement-cost/">septic tank replacement cost guide</a>.</p>` },
       { h2: 'How we help sellers', add: 'checker', html: `
 <ol class="steps">
 <li><strong>Pre-sale survey.</strong> We find and inspect the system, check where it discharges, and write a clear report you can hand to your agent and solicitor. See <a href="/septic-tank-survey/">septic tank surveys</a>.</li>
@@ -200,6 +224,7 @@ module.exports = [
       { q: 'Who pays to replace a septic tank when a house is sold?', a: 'There is no fixed rule. GOV.UK says the buyer and seller should agree who is responsible, as a condition of sale. Often the seller pays or the price is reduced by the cost of the work.' },
       { q: 'Can I sell a house with a non-compliant septic tank?', a: 'Yes, but the buyer must be told and the upgrade has to be agreed as part of the sale. Expect the buyer to ask for a quote and a price reduction, or for the work to be done before completion.' },
       { q: 'Is there a septic tank compliance certificate?', a: 'There is no single official certificate. What buyers look for is evidence: building regulations approval, product certification (such as BS EN 12566), service and emptying records, and the written description the rules require. A survey report brings this together.' },
+      { q: 'Do I need to register my septic tank before I sell?', a: 'Not in England, if it meets the general binding rules. Registration with the Environment Agency ended when those rules began on 1 January 2015. Wales and Scotland still have registration schemes.' },
       { q: 'How long does it take?', a: 'A survey can usually be booked within days. Replacement takes 3 to 5 days on site once building control is in place. Tell us your completion date and we will say honestly whether it can be done in time.' },
     ],
     related: ['septic-tank-survey', 'septic-tank-replacement', 'septic-tank-replacement-cost'],
