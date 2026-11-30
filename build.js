@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const L = require('./src/layout');
-const { page, esc, gbp, isTodo, faqHtml, faqSchema, ctaBand, relatedHtml, phoneHref, phoneLabel, cfg, ICONS, figure, journeyHtml, prosConsHtml, checkerHtml } = L;
+const { page, esc, gbp, isTodo, faqHtml, faqSchema, ctaBand, relatedHtml, ctaHref, ctaLabel, cfg, ICONS, figure, journeyHtml, prosConsHtml, checkerHtml } = L;
 const services = require('./src/data/services');
 const guides = require('./src/data/guides');
 const areas = require('./src/data/areas');
@@ -62,7 +62,7 @@ fs.cpSync(path.join(__dirname, 'static'), OUT, { recursive: true });
     { q: 'I don\'t know anything about septic tanks. Is that a problem?', a: 'Not at all. Most people with a septic tank have never had to think about where their drains go. We explain everything in plain English, show you where everything is, and give you a simple guide to looking after it.' },
     { q: 'How much mess will it make?', a: 'There will be a digger and some open ground for a few days. We plan the route to keep disruption down, protect drives and paths where we can, and put the ground back when we finish. Your quote says exactly what reinstatement is included.' },
     { q: 'Which areas do you cover?', a: 'Wells and everywhere within about an hour: the Mendips, central and south Somerset, Bath and the Chew Valley, Weston-super-Mare and Burnham, and the edges of Dorset and Wiltshire.' },
-    { q: 'I am selling my house. Can you help quickly?', a: 'Yes. We can survey the system, give you a written report for the buyer and a fixed quote if work is needed. Tell us your completion date when you call.' },
+    { q: 'I am selling my house. Can you help quickly?', a: 'Yes. We can survey the system, give you a written report for the buyer and a fixed quote if work is needed. Tell us your completion date when you get in touch.' },
   ];
   const body = `
 <section class="wrap trust-strip" aria-label="Why choose us">
@@ -102,12 +102,12 @@ fs.cpSync(path.join(__dirname, 'static'), OUT, { recursive: true });
   <ul class="card-grid">${featured.map(({ s, icon }) => `<li><a class="card" href="/${s.slug}/"><span class="card-icon">${ICONS[icon]}</span><strong>${esc(s.h1)}</strong><span>${esc(s.lead.split('. ')[0])}.</span></a></li>`).join('')}</ul>
 </section>
 
-<section class="band"><div class="wrap">${journeyHtml('What happens when you call us')}</div></section>
+<section class="band"><div class="wrap">${journeyHtml('What happens when you get in touch')}</div></section>
 
 <section class="wrap two-col">
   <div>
     <h2>Typical prices</h2>
-    <p>Most firms won't publish prices. We think you should know roughly what to expect before you pick up the phone.</p>
+    <p>Most firms won't publish prices. We think you should know roughly what to expect before you get in touch.</p>
     <ul class="price-list">
       <li><span>Full septic tank to treatment plant replacement</span><strong>${gbp(p.replacementTypicalLow)}–${gbp(p.replacementTypicalHigh)}</strong></li>
       <li><span>New drainage field</span><strong>${gbp(p.drainageFieldLow)}–${gbp(p.drainageFieldHigh)}</strong></li>
@@ -392,7 +392,7 @@ for (const a of areas) {
   const faqs = [
     { q: `Do I need to replace my septic tank when selling a house in ${a.name}?`, a: `If it discharges to a stream, river or ditch, it needs upgrading, and the buyer and seller should agree who will do the work as a condition of sale. If it goes to a working drainage field, it may be fine. A survey will tell you.` },
     { q: `Is ${a.name} in the Somerset phosphate area?`, a: a.catchment === 'check' ? `We are not certain. ${a.name} is near the edge of the Somerset Levels and Moors catchment, so check your exact property with ${a.council} or on Natural England's nutrient neutrality map.` : a.catchment === 'slm' ? `We understand ${a.name} drains to the Somerset Levels and Moors, so phosphate rules and credit schemes may be relevant. Check your exact property with ${a.council}.` : `We understand ${a.name} is outside the Somerset Levels and Moors catchment, so the Somerset schemes are unlikely to apply.${a.catchment !== 'none' ? ' Other nutrient rules may apply to new development here.' : ''}` },
-    { q: `How quickly can you get to ${a.name}?`, a: isBase ? `We are based in ${cfg.baseTown}, so usually very quickly. Call and we will book a free site visit.` : `${a.name} is roughly ${a.miles} miles from our ${cfg.baseTown} base. Call and we will book a free site visit.` },
+    { q: `How quickly can you get to ${a.name}?`, a: isBase ? `We are based in ${cfg.baseTown}, so usually very quickly. Send us your details and we will book a free site visit.` : `${a.name} is roughly ${a.miles} miles from our ${cfg.baseTown} base. Send us your details and we will book a free site visit.` },
   ];
   const body = `
 <div class="wrap content">
@@ -513,13 +513,12 @@ ${formReady ? `<input type="hidden" name="access_key" value="${esc(cfg.formKey)}
 <p><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" rows="5" placeholder="Where does your tank discharge, if you know? Any completion date?"></textarea></p>
 <p class="small">We only use your details to reply to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
 <p><button class="btn btn-gold" type="submit"${formReady ? '' : ' disabled'}>Request a free site visit</button></p>
-${formReady ? '' : '<p class="small notice">Online form coming soon. Please call or email us for now.</p>'}
+${formReady ? '' : '<p class="small notice">Online form coming soon. Please email us for now.</p>'}
 </form>`;
   const body = `<div class="wrap two-col content">
 <div>${form}</div>
 <div>
-<h2>Call or email</h2>
-<p><a class="btn btn-green" href="${phoneHref()}">${phoneLabel()}</a></p>
+<h2>Prefer email?</h2>
 ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>`}
 <p>${esc(cfg.hours)}</p>
 <h2>What happens next</h2>
@@ -528,7 +527,7 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 <p>Wells and about an hour around. <a href="/areas/">See all areas</a>.</p>
 </div></div>`;
   add(pth, page({ path: pth, areas, title: 'Contact Us: Free Site Visit & Quote | ' + cfg.brand,
-    description: 'Book a free site visit for septic tank replacement or a treatment plant in Wells, the Mendips or across Somerset. Call or send us your details.',
+    description: 'Book a free site visit for septic tank replacement or a treatment plant in Wells, the Mendips or across Somerset. Send us your details and we will get back to you.',
     h1: 'Book a free site visit', lead: 'Tell us a little about your property and we will call you back.', body,
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Contact', path: pth }] }), 0.6);
 }
@@ -540,7 +539,7 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 <p><strong>Draft. Rich to update with the registered company name, address and ICO registration before launch.</strong></p>
 <h2>Who we are</h2><p>${esc(cfg.brand)}, ${esc(cfg.baseTown)}, Somerset.</p>
 <h2>What we collect</h2><p>If you contact us, we collect the details you give us (name, phone, email, town and your message) to reply to your enquiry and, if you go ahead, to carry out the work.</p>
-<h2>Who handles your enquiry</h2><p>The form on our contact page is sent through Web3Forms, a form service that emails your details to us. They handle it only to deliver it to us. If you prefer, call or email us instead.</p>
+<h2>Who handles your enquiry</h2><p>The form on our contact page is sent through Web3Forms, a form service that emails your details to us. They handle it only to deliver it to us. If you prefer, email us instead.</p>
 <h2>Analytics</h2><p>We use privacy-friendly analytics that do not use cookies or track you across sites. We do not use advertising trackers.</p>
 <h2>How long we keep it</h2><p>Enquiries that don't lead to work are deleted after 12 months. Customer records are kept as long as needed for guarantees, tax and legal reasons.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your data. Contact us using the details on our <a href="/contact/">contact page</a>. You can also complain to the Information Commissioner's Office (ico.org.uk).</p>
@@ -553,7 +552,7 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 write('/thank-you/index.html', page({ path: '/thank-you/', areas, noindex: true, title: 'Thank you | ' + cfg.brand, description: 'Thanks for your enquiry.', h1: 'Thank you',
   lead: 'We have your details and will call you back.',
   body: `<div class="wrap content"><h2>What happens next</h2><ol><li>We call you back to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
-${isTodo(cfg.phone) ? (isTodo(cfg.email) ? '' : `<p>Need us sooner? Email <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>.</p>`) : `<p>Need us sooner? <a href="${phoneHref()}">${phoneLabel()}</a>${isTodo(cfg.email) ? '' : ` or email <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>`}.</p>`}
+${isTodo(cfg.email) ? '' : `<p>Need us sooner? Email <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>.</p>`}
 <p><a class="btn btn-green" href="/">Back to the home page</a> <a href="/guides/">Read our guides</a></p></div>` }));
 
 // ---------- 404 ----------

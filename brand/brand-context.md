@@ -38,7 +38,7 @@ Home sellers, buyers, rural homeowners, self-builders, small developers, estate 
 
 ## Business details (all Rich to update before launch)
 - Registered company name and number: NOT DECIDED
-- Phone: NOT DECIDED
+- Phone: none on the site, by Rich's choice (30 Nov 2026). Contact is the form and hello@mendipdrainage.com.
 - Email: NOT DECIDED
 - Address / service base: Wells (exact address NOT DECIDED; may not show if run from home)
 - Domain: mendipdrainage.com (unregistered on 25 Nov 2026; Rich to buy, plus mendipdrainage.co.uk if free)

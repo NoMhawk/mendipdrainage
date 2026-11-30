@@ -33,7 +33,7 @@ module.exports = [
 <li><strong>Replace the tank with a sewage treatment plant.</strong> A treatment plant cleans the waste water much more thoroughly than a septic tank, so it can discharge to a flowing watercourse under the rules. This is the most common fix, especially where the ground drains poorly. See <a href="/sewage-treatment-plant-installation/">sewage treatment plant installation</a>.</li>
 <li><strong>Keep a septic tank and add a drainage field.</strong> If the ground drains well, a septic tank can discharge to a properly designed drainage field instead of the stream. This needs a percolation test and enough space. See <a href="/drainage-field-installation/">drainage field installation</a>.</li>
 </ol>` },
-      { h2: 'How a replacement works', add: 'journey', html: `<p>Here is what happens from your first call to the day we hand over. You deal with one team throughout.</p>` }, { h2: 'The detail, for those who want it', html: `
+      { h2: 'How a replacement works', add: 'journey', html: `<p>Here is what happens from your first enquiry to the day we hand over. You deal with one team throughout.</p>` }, { h2: 'The detail, for those who want it', html: `
 <ol class="steps">
 <li><strong>Free site visit.</strong> We find the tank, the outfall and the pipe runs, ask how many bedrooms and people, and look at access for a digger.</li>
 <li><strong>Survey and tests.</strong> Where a drainage field is an option, we dig trial holes and run a percolation test to Approved Document H. We check the sewer distance and any protected sites nearby.</li>

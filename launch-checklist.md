@@ -13,7 +13,7 @@ Everything Rich needs to do or decide before the site goes live. Tick as you go.
 
 ## Business setup
 - [ ] Company registration; add name and number to `src/config.js`.
-- [ ] Business phone number (a local 01935 number builds trust); add to `src/config.js`.
+- [x] Phone number: none on the site, by Rich's choice (30 Nov 2026). Every button goes to the contact form; email hello@ is shown on the contact and thank-you pages.
 - [x] Business email on the new domain: hello@mendipdrainage.com (and any other address) forwards to Gmail via Cloudflare Email Routing. Receive only.
 - [x] Reply as hello@: Gmail "Send mail as" through SMTP2GO, domain verified with DKIM (26 Nov 2026). Free plan: 1,000 emails a month, 200 a day, 5 sender domains; lower limit while the domain is under 3 months old.
 - [ ] Public liability insurance (and employer's liability if hiring).

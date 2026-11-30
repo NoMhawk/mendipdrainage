@@ -7,11 +7,12 @@ const esc = (s) => String(s)
 const gbp = (n) => '£' + Number(n).toLocaleString('en-GB');
 const abs = (p) => cfg.url + p;
 
-function phoneHref() {
-  return isTodo(cfg.phone) ? '/contact/' : 'tel:' + cfg.phone.replace(/\s+/g, '');
+// Main call to action. No phone number on the site (Rich's choice): everything goes to the contact form.
+function ctaHref() {
+  return '/contact/';
 }
-function phoneLabel() {
-  return isTodo(cfg.phone) ? 'Get a free quote' : 'Call ' + cfg.phone;
+function ctaLabel() {
+  return 'Get a free quote';
 }
 
 const NAV = [
@@ -36,7 +37,7 @@ function header(path) {
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="${esc(cfg.brand)} home">${LOGO}<span class="logo-text"><strong>${esc(cfg.brand.split(' ')[0])}</strong><small>DRAINAGE</small></span></a>
     <nav aria-label="Main"><input type="checkbox" id="nav-toggle" class="nav-toggle"><label for="nav-toggle" class="nav-button">Menu</label><ul class="nav">${links}</ul></nav>
-    <a class="btn btn-gold header-cta" href="${phoneHref()}">${phoneLabel()}</a>
+    <a class="btn btn-gold header-cta" href="${ctaHref()}">${ctaLabel()}</a>
   </div>
 </header>`;
 }
@@ -49,7 +50,7 @@ function footer(areas) {
     <div>
       <p class="footer-brand">${esc(cfg.brand)}</p>
       <p>${esc(cfg.tagline)} Septic tank replacement and sewage treatment plants across Wells, the Mendips and Somerset.</p>
-      <p><a class="btn btn-gold" href="${phoneHref()}">${phoneLabel()}</a></p>
+      <p><a class="btn btn-gold" href="${ctaHref()}">${ctaLabel()}</a></p>
       ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>`}
       <p>${esc(cfg.hours)}</p>
     </div>
@@ -90,7 +91,7 @@ function footer(areas) {
     <p>Rules on this site apply to England. Regulation content last checked against GOV.UK on ${new Date(cfg.lastReviewed).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
   </div>
 </footer>
-<a class="mobile-call" href="${phoneHref()}">${phoneLabel()}</a>`;
+<a class="mobile-call" href="${ctaHref()}">${ctaLabel()}</a>`;
 }
 
 function breadcrumbHtml(crumbs) {
@@ -124,7 +125,6 @@ function businessSchema(areas) {
     areaServed: areas.map(a => ({ '@type': 'City', name: a.name })),
     priceRange: `${gbp(cfg.prices.surveyFrom)}–${gbp(cfg.prices.replacementTypicalHigh)}`,
   };
-  if (!isTodo(cfg.phone)) s.telephone = cfg.phone;
   if (!isTodo(cfg.email)) s.email = cfg.email;
   return s;
 }
@@ -155,7 +155,7 @@ function faqHtml(faqs, heading = 'Common questions') {
 }
 
 function ctaBand(text = 'Get a fixed, written quote') {
-  return `<section class="cta-band"><div class="wrap"><h2>${text}</h2><p>Free site visit across Wells and an hour around. We tell you straight what you need, what it costs and how long it takes.</p><p><a class="btn btn-gold" href="/contact/">Book a free site visit</a> <a class="btn btn-ghost" href="${phoneHref()}">${phoneLabel()}</a></p></div></section>`;
+  return `<section class="cta-band"><div class="wrap"><h2>${text}</h2><p>Free site visit across Wells and an hour around. We tell you straight what you need, what it costs and how long it takes.</p><p><a class="btn btn-gold" href="/contact/">Book a free site visit</a> <a class="btn btn-ghost" href="${ctaHref()}">${ctaLabel()}</a></p></div></section>`;
 }
 
 function relatedHtml(links, heading = 'Related') {
@@ -279,4 +279,4 @@ ${q('sale', '4. Are you buying or selling soon?', [['yes', 'Yes'], ['no', 'No']]
 </section>`;
 }
 
-module.exports = { ICONS, figure, journeyHtml, prosConsHtml, checkerHtml, page, esc, gbp, abs, isTodo, faqHtml, faqSchema, ctaBand, relatedHtml, phoneHref, phoneLabel, cfg };
+module.exports = { ICONS, figure, journeyHtml, prosConsHtml, checkerHtml, page, esc, gbp, abs, isTodo, faqHtml, faqSchema, ctaBand, relatedHtml, ctaHref, ctaLabel, cfg };
