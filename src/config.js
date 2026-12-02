@@ -13,8 +13,8 @@ module.exports = {
 
   // No phone number on the site, by Rich's choice (30 Nov 2026). Contact is the form and email only.
   email: 'hello@mendipdrainage.com',   // Cloudflare Email Routing forwards this (and every other address on the domain) to Rich's Gmail.
-  formAction: 'https://api.web3forms.com/submit', // Web3Forms (free, 250 a month). Account: mendipdrainage@richietaylor.net, set up 26 Nov 2026.
-  formKey: 'd929552d-4393-4172-98a5-e4f2fa42dee6', // Web3Forms access key. Public by design (it only lets people send to Rich's inbox).
+  formAction: 'https://api.web3forms.com/submit', // Web3Forms (free, 250 a month). Account: hello@mendipdrainage.com (2 Dec 2026), so Gmail replies come from hello@mendipdrainage.com. Old account mendipdrainage@richietaylor.net no longer used.
+  formKey: '7623f719-771d-4adb-92fb-1f2abd59ce7c', // Web3Forms access key. Public by design (it only lets people send to Rich's inbox).
   companyName: 'TODO Mendip Drainage Ltd', // TODO: registered company name and number for the footer
   companyNumber: 'TODO',
   hours: 'Monday to Friday 8am to 6pm, Saturday 8am to 12pm', // TODO: confirm
