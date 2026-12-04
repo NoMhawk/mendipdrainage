@@ -26,9 +26,9 @@ Everything Rich needs to do or decide before the site goes live. Tick as you go.
 
 ## Website
 - [x] Contact form: Web3Forms (free, 250 enquiries a month), account mendipdrainage@richietaylor.net, set up 26 Nov 2026. Enquiries are emailed there, then on to Gmail. After sending, visitors land on /thank-you/.
-- [ ] Re-run the competitor research for the Wells area (it was done for Yeovil).
-- [ ] Confirm the phosphate catchment for Cheddar, Wedmore, Burnham-on-Sea and Weston-super-Mare on the Natural England / MAGIC map, then set `catchment` in `src/data/areas.js` (they currently say "not certain").
-- [ ] Check every town's road miles in Google Maps and fix `miles` in `src/data/areas.js`.
+- [x] Competitor research for the Wells area added to `research/competitors.md` (4 Dec 2026). Our home page was result 1 for "septic tank replacement wells somerset".
+- [x] Phosphate catchment checked for all 30 towns against Natural England's nutrient neutrality data (4 Dec 2026). Cheddar, Burnham and Weston are outside; Wedmore and Bridgwater towns are outside with some nearby villages inside. Bridgwater was wrongly marked as inside, now fixed.
+- [x] Road miles for every town checked with OpenStreetMap routing and fixed in `src/data/areas.js` (4 Dec 2026). 22 of 29 changed, mostly by 1 or 2 miles; Taunton was 32, now 28.
 - [ ] About page: add the real founder story and team photo (no invented history).
 - [ ] Have a designer refine the Mendip logo mark before printing vans and signs.
 - [ ] Replace or add to the SVG illustrations with real job photos once jobs are done.
