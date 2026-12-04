@@ -41,7 +41,7 @@
 <main id="main">
 <div class="page-head"><div class="wrap">
 <h1>Book a free site visit</h1>
-<p class="lead">Tell us a little about your property and we will call you back.</p>
+<p class="lead">Tell us a little about your property and we will get back to you, by phone or email, whichever you prefer.</p>
 </div></div>
 <div class="wrap two-col content">
 <div><form class="quote-form" method="post" action="https://api.web3forms.com/submit">
@@ -51,13 +51,16 @@
 <input type="hidden" name="redirect" value="https://www.mendipdrainage.com/thank-you/">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">
 <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
-<p><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></p>
-<p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></p>
+<p class="small" id="f-reach-hint">Give us a phone number or an email address, whichever you prefer. You don't need both.</p>
+<p><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-reach-hint"></p>
+<p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-reach-hint"></p>
+<p class="form-error" id="f-reach-error" role="alert" hidden>Please add a phone number or an email address so we can reply.</p>
 <p><label for="f-town">Town or village</label><input id="f-town" name="town" autocomplete="address-level2" required></p>
 <p><label for="f-need">What do you need?</label><select id="f-need" name="need">
 <option>Septic tank replacement</option><option>Treatment plant installation</option><option>Survey for a house sale</option><option>Drainage field</option><option>Cesspit replacement</option><option>New build / conversion</option><option>Not sure</option></select></p>
 <p><label for="f-sale">Are you buying or selling?</label><select id="f-sale" name="sale"><option>No</option><option>Selling</option><option>Buying</option></select></p>
 <p><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" rows="5" placeholder="Where does your tank discharge, if you know? Any completion date?"></textarea></p>
+<p class="small" id="f-checker-note" hidden>We've added your answers from the septic tank checker, so you don't need to type them again.</p>
 <p class="small">We only use your details to reply to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
 <p><button class="btn btn-gold" type="submit">Request a free site visit</button></p>
 
@@ -67,7 +70,7 @@
 <p><a href="mailto:hello@mendipdrainage.com">hello@mendipdrainage.com</a></p>
 <p>Monday to Friday 8am to 6pm, Saturday 8am to 12pm</p>
 <h2>What happens next</h2>
-<ol><li>We call you back to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
+<ol><li>We get back to you, by phone or email as you prefer, to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
 <h2>Where we work</h2>
 <p>Wells and about an hour around. <a href="/areas/">See all areas</a>.</p>
 </div></div>
