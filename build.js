@@ -546,7 +546,7 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 <h2>What we collect</h2><p>If you contact us, we collect the details you give us (name, phone, email, town and your message) to reply to your enquiry and, if you go ahead, to carry out the work.</p>
 <h2>Who handles your enquiry</h2><p>The form on our contact page is sent through Web3Forms, a form service that emails your details to us. They handle it only to deliver it to us. If you prefer, email us instead.</p>
 <h2>Analytics</h2><p>We use privacy-friendly analytics that do not use cookies or track you across sites. We do not use advertising trackers.</p>
-<h2>How long we keep it</h2><p>Enquiries that don't lead to work are deleted after 12 months. Customer records are kept as long as needed for guarantees, tax and legal reasons.</p>
+<h2>How long we keep it</h2><p>Enquiries that don't lead to work are deleted after 12 months. Customer records are kept as long as needed for tax and legal reasons.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your data. Contact us using the details on our <a href="/contact/">contact page</a>. You can also complain to the Information Commissioner's Office (ico.org.uk).</p>
 </div>`;
   add(pth, page({ path: pth, areas, title: 'Privacy Notice | ' + cfg.brand, description: `How ${cfg.brand} collects, uses and stores the personal details you give us when you get in touch.`, h1: 'Privacy notice', body,

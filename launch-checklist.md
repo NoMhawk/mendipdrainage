@@ -9,7 +9,7 @@ Everything Rich needs to do or decide before the site goes live. Tick as you go.
 - [ ] Optional: buy mendipdrainage.co.uk if free and redirect it to the .com.
 - [ ] **Prices.** Confirm or change every figure in `src/config.js` → `prices` against real supplier quotes and labour costs. Confirm they include VAT.
 - [ ] **Claims on the site to confirm are true:** "usually 3 to 5 working days on site", "Part P registered electrician" for the power supply, "we prepare and submit the building control application" and the opening hours.
-- [ ] **Guarantee terms** for installs and workmanship, then add them to the site.
+- [x] **Guarantee and insurance details:** not shown on the site, by Rich's choice (4 Dec 2026).
 
 ## Business setup
 - [ ] Company registration; add name and number to `src/config.js`.

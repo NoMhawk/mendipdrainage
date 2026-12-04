@@ -42,5 +42,6 @@ Home sellers, buyers, rural homeowners, self-builders, small developers, estate 
 - Email: NOT DECIDED
 - Address / service base: Wells (exact address NOT DECIDED; may not show if run from home)
 - Domain: mendipdrainage.com (unregistered on 25 Nov 2026; Rich to buy, plus mendipdrainage.co.uk if free)
-- Insurance, accreditations, guarantee terms: NOT DECIDED
+- Insurance and guarantee terms: not shown on the site, by Rich's choice (4 Dec 2026). Do not add or imply them.
+- Accreditations: NOT DECIDED
 - Prices: draft ranges in `src/config.js`, to be confirmed by Rich
