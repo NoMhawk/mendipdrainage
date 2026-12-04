@@ -140,15 +140,15 @@ fs.cpSync(path.join(__dirname, 'static'), OUT, { recursive: true });
 
 <section class="wrap">
   <h2>Areas we cover</h2>
-  <p>Wells and about an hour around: the Mendips, Somerset, Bath, and the edges of Dorset and Wiltshire.</p>
+  <p>Based in Wells, working about an hour around: the Mendips, Somerset, Bath, and the edges of Dorset and Wiltshire. Live in or near the city? See <a href="/areas/wells/">septic tank replacement in Wells</a>.</p>
   <ul class="area-pills">${areas.map(a => `<li><a href="/areas/${a.slug}/">${esc(a.name)}</a></li>`).join('')}</ul>
 </section>
 <section class="wrap">${faqHtml(homeFaqs)}</section>
 ${ctaBand()}`;
   add('/', page({
     path: '/', areas, hero: true,
-    title: `Septic Tank Replacement Wells & Somerset | ${cfg.brand}`,
-    description: 'Septic tank replacement and sewage treatment plant installation in Wells, the Mendips and across Somerset. Clear prices, free site visit, fixed written quotes.',
+    title: `Septic Tank Replacement Somerset & the Mendips | ${cfg.brand}`,
+    description: 'Septic tank replacement and sewage treatment plants across Somerset and the Mendips, from our base in Wells. Clear prices, free site visit, fixed written quotes.',
     h1: 'Old septic tank? We\'ll replace it properly.',
     lead: 'Mendip Drainage replaces old and non-compliant septic tanks with modern sewage treatment plants, across Wells, the Mendips and Somerset. We explain everything in plain English, publish our prices, and handle it all from survey to sign-off.',
     body, crumbs: null, schema: [faqSchema(homeFaqs)],
@@ -368,7 +368,7 @@ ${ctaBand()}`;
 
 // ---------- areas ----------
 const CATCH = {
-  slm: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}, which we understand drains to the <strong>Somerset Levels and Moors</strong>, an internationally protected wetland (Ramsar site). That matters in two ways:</p>
+  slm: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}, which drains to the <strong>Somerset Levels and Moors</strong>, an internationally protected wetland (Ramsar site). Natural England's nutrient neutrality map puts the town inside this catchment. That matters in two ways:</p>
 <ul>
 <li><strong>New homes</strong> in the catchment have to be "nutrient neutral" for phosphorus, which can affect the drainage design for self-builds and conversions.</li>
 <li><strong>Existing homes</strong> may be able to get an upgrade funded through a phosphate credit scheme. <a href="/phosphate-credits-somerset/">How the Somerset schemes work</a>.</li>
@@ -376,7 +376,8 @@ const CATCH = {
 <p>Catchment lines don't follow town boundaries, so check your exact property with ${esc(a.council)}.</p>`,
   avon: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}, part of the Hampshire Avon system, which has nutrient rules for new development. This can affect drainage design for new homes and conversions. Check your property with ${esc(a.council)}.</p>`,
   check: (a) => `<p>${esc(a.name)} drains via ${esc(a.river)}. We are not yet certain whether this area counts as part of the <strong>Somerset Levels and Moors</strong> catchment for phosphates, and catchment lines don't follow town boundaries anyway. If you are planning a new home or conversion, or hoping for a funded upgrade, check your exact property with ${esc(a.council)} or on Natural England's nutrient neutrality map. The Environment Agency's general binding rules apply in full either way, as they do everywhere in England.</p>`,
-  none: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}, which we understand is outside the Somerset Levels and Moors catchment, so the Somerset phosphate credit schemes are unlikely to apply. The Environment Agency's general binding rules apply in full, as they do everywhere in England.</p>`,
+  edge: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}. Natural England's nutrient neutrality map puts the town itself just outside the <strong>Somerset Levels and Moors</strong> catchment, but the line runs close by.</p>`,
+  none: (a) => `<p>${esc(a.name)} is on ${esc(a.river)}. Natural England's nutrient neutrality map puts the town outside the Somerset Levels and Moors catchment, so the Somerset phosphate credit schemes are unlikely to apply. The Environment Agency's general binding rules apply in full, as they do everywhere in England.</p>`,
 };
 const countyGroups = [
   { slug: 'somerset', name: 'Somerset', filter: a => a.county === 'Somerset' },
@@ -391,7 +392,7 @@ for (const a of areas) {
   const isBase = a.slug === cfg.baseSlug;
   const faqs = [
     { q: `Do I need to replace my septic tank when selling a house in ${a.name}?`, a: `If it discharges to a stream, river or ditch, it needs upgrading, and the buyer and seller should agree who will do the work as a condition of sale. If it goes to a working drainage field, it may be fine. A survey will tell you.` },
-    { q: `Is ${a.name} in the Somerset phosphate area?`, a: a.catchment === 'check' ? `We are not certain. ${a.name} is near the edge of the Somerset Levels and Moors catchment, so check your exact property with ${a.council} or on Natural England's nutrient neutrality map.` : a.catchment === 'slm' ? `We understand ${a.name} drains to the Somerset Levels and Moors, so phosphate rules and credit schemes may be relevant. Check your exact property with ${a.council}.` : `We understand ${a.name} is outside the Somerset Levels and Moors catchment, so the Somerset schemes are unlikely to apply.${a.catchment !== 'none' ? ' Other nutrient rules may apply to new development here.' : ''}` },
+    { q: `Is ${a.name} in the Somerset phosphate area?`, a: a.catchment === 'check' ? `We are not certain. ${a.name} is near the edge of the Somerset Levels and Moors catchment, so check your exact property with ${a.council} or on Natural England's nutrient neutrality map.` : a.catchment === 'slm' ? `Yes. Natural England's map puts ${a.name} inside the Somerset Levels and Moors catchment, so phosphate rules and credit schemes may be relevant. Check your exact property with ${a.council}, as the lines don't follow town boundaries.` : a.catchment === 'edge' ? `The town itself is just outside the Somerset Levels and Moors catchment on Natural England's map, but some nearby villages are inside it. Check your exact property with ${a.council}.` : `Natural England's map puts ${a.name} outside the Somerset Levels and Moors catchment, so the Somerset schemes are unlikely to apply.${a.catchment !== 'none' ? ' Other nutrient rules may apply to new development here.' : ''}` },
     { q: `How quickly can you get to ${a.name}?`, a: isBase ? `We are based in ${cfg.baseTown}, so usually very quickly. Send us your details and we will book a free site visit.` : `${a.name} is roughly ${a.miles} miles from our ${cfg.baseTown} base. Send us your details and we will book a free site visit.` },
   ];
   const body = `
@@ -408,6 +409,7 @@ for (const a of areas) {
 <section><h2>Local rules: ${esc(a.river.replace(/^the /, ''))} and the catchment</h2>
 ${CATCH[a.catchment](a)}
 ${a.catchmentNote ? `<p>${esc(a.catchmentNote)}</p>` : ''}
+${a.catchment === 'edge' ? `<p>If you are planning a new home or conversion, or hoping for a funded upgrade, check your exact property with ${esc(a.council)}, or see <a href="/phosphate-credits-somerset/">how the Somerset schemes work</a>. The Environment Agency's general binding rules apply in full either way, as they do everywhere in England.</p>` : ''}
 <p>Building regulations approval for a new treatment plant or septic tank goes through <a href="${a.councilUrl}" rel="noopener">${esc(a.council)}</a> building control or a registered building control approver. We prepare and submit the application as part of the job.</p></section>
 <section><h2>What we do in ${esc(a.name)}</h2>
 <ul>
@@ -419,7 +421,7 @@ ${a.catchmentNote ? `<p>${esc(a.catchmentNote)}</p>` : ''}
 <li><a href="/cesspit-replacement/">Cesspit replacement</a> and <a href="/new-build-off-mains-drainage/">new-build drainage</a></li>
 </ul></section>
 <section><h2>Septic tank replacement cost in ${esc(a.name)}</h2>
-<p>For a typical house, a full replacement with a treatment plant usually costs ${gbp(p.replacementTypicalLow)} to ${gbp(p.replacementTypicalHigh)}. ${a.catchment === 'slm' || a.catchment === 'check' ? 'Before paying, check whether a phosphate credit scheme could fund your upgrade. ' : ''}See <a href="/septic-tank-replacement-cost/">what changes the price</a>.</p></section>
+<p>For a typical house, a full replacement with a treatment plant usually costs ${gbp(p.replacementTypicalLow)} to ${gbp(p.replacementTypicalHigh)}. ${a.catchment === 'slm' || a.catchment === 'check' || a.catchment === 'edge' ? 'Before paying, check whether a phosphate credit scheme could fund your upgrade. ' : ''}See <a href="/septic-tank-replacement-cost/">what changes the price</a>.</p></section>
 ${faqHtml(faqs)}
 <aside class="related"><h2>Nearby areas</h2><ul class="area-pills">${near.map(n => `<li><a href="/areas/${n.slug}/">${esc(n.name)}</a></li>`).join('')}</ul></aside>
 </div>
@@ -441,9 +443,9 @@ for (const g of countyGroups) {
     'dorset-and-wiltshire': 'North Dorset around Sherborne and Gillingham, and west Wiltshire around Mere and Warminster, are within an hour of our Wells base. Both areas have a lot of isolated farms and cottages a long way from any sewer. Sherborne sits on the River Yeo, which drains to the Somerset Levels, while Warminster is on the Wylye, part of the Hampshire Avon system with its own nutrient rules for new development. The general binding rules for existing septic tanks and treatment plants are the same here as anywhere in England.',
   }[g.slug];
   const body = `<div class="wrap content"><p>${intro}</p><ul class="card-grid">${list.map(a => `<li><a class="card" href="/areas/${a.slug}/"><strong>${esc(a.name)}</strong><span>${a.slug === cfg.baseSlug ? 'Our base' : `About ${a.miles} miles from ${cfg.baseTown}`}. ${esc(a.villages.slice(0, 3).join(', '))} and nearby.</span></a></li>`).join('')}</ul></div>${ctaBand()}`;
-  add(pth, page({ path: pth, areas, title: `Septic Tank Replacement ${g.name} | ${cfg.brand}`,
+  add(pth, page({ path: pth, areas, title: `${g.name} Towns We Cover | ${cfg.brand}`,
     description: `Septic tank replacement and sewage treatment plant installation across ${g.name}. ${list.length} towns covered from our ${cfg.baseTown} base. Free site visits, fixed quotes.`,
-    h1: `Septic tank replacement in ${g.name}`, lead: `Towns and villages we cover in ${g.name}, within about an hour of ${cfg.baseTown}.`,
+    h1: `Towns we cover in ${g.name}`, lead: `Towns and villages we cover in ${g.name}, within about an hour of ${cfg.baseTown}.`,
     body, crumbs: [{ name: 'Home', path: '/' }, { name: 'Areas', path: '/areas/' }, { name: g.name, path: pth }] }), 0.7);
 }
 {
@@ -504,13 +506,16 @@ ${formReady ? `<input type="hidden" name="access_key" value="${esc(cfg.formKey)}
 <input type="hidden" name="redirect" value="${esc(cfg.url)}/thank-you/">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">` : ''}
 <p><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
-<p><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></p>
-<p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></p>
+<p class="small" id="f-reach-hint">Give us a phone number or an email address, whichever you prefer. You don't need both.</p>
+<p><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-reach-hint"></p>
+<p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-reach-hint"></p>
+<p class="form-error" id="f-reach-error" role="alert" hidden>Please add a phone number or an email address so we can reply.</p>
 <p><label for="f-town">Town or village</label><input id="f-town" name="town" autocomplete="address-level2" required></p>
 <p><label for="f-need">What do you need?</label><select id="f-need" name="need">
 <option>Septic tank replacement</option><option>Treatment plant installation</option><option>Survey for a house sale</option><option>Drainage field</option><option>Cesspit replacement</option><option>New build / conversion</option><option>Not sure</option></select></p>
 <p><label for="f-sale">Are you buying or selling?</label><select id="f-sale" name="sale"><option>No</option><option>Selling</option><option>Buying</option></select></p>
 <p><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" rows="5" placeholder="Where does your tank discharge, if you know? Any completion date?"></textarea></p>
+<p class="small" id="f-checker-note" hidden>We've added your answers from the septic tank checker, so you don't need to type them again.</p>
 <p class="small">We only use your details to reply to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
 <p><button class="btn btn-gold" type="submit"${formReady ? '' : ' disabled'}>Request a free site visit</button></p>
 ${formReady ? '' : '<p class="small notice">Online form coming soon. Please email us for now.</p>'}
@@ -522,13 +527,13 @@ ${formReady ? '' : '<p class="small notice">Online form coming soon. Please emai
 ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>`}
 <p>${esc(cfg.hours)}</p>
 <h2>What happens next</h2>
-<ol><li>We call you back to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
+<ol><li>We get back to you, by phone or email as you prefer, to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
 <h2>Where we work</h2>
 <p>Wells and about an hour around. <a href="/areas/">See all areas</a>.</p>
 </div></div>`;
   add(pth, page({ path: pth, areas, title: 'Contact Us: Free Site Visit & Quote | ' + cfg.brand,
     description: 'Book a free site visit for septic tank replacement or a treatment plant in Wells, the Mendips or across Somerset. Send us your details and we will get back to you.',
-    h1: 'Book a free site visit', lead: 'Tell us a little about your property and we will call you back.', body,
+    h1: 'Book a free site visit', lead: 'Tell us a little about your property and we will get back to you, by phone or email, whichever you prefer.', body,
     crumbs: [{ name: 'Home', path: '/' }, { name: 'Contact', path: pth }] }), 0.6);
 }
 
@@ -550,8 +555,8 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 
 // ---------- thank you (form redirect, not in the sitemap) ----------
 write('/thank-you/index.html', page({ path: '/thank-you/', areas, noindex: true, title: 'Thank you | ' + cfg.brand, description: 'Thanks for your enquiry.', h1: 'Thank you',
-  lead: 'We have your details and will call you back.',
-  body: `<div class="wrap content"><h2>What happens next</h2><ol><li>We call you back to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
+  lead: 'We have your details and will get back to you soon.',
+  body: `<div class="wrap content"><h2>What happens next</h2><ol><li>We get back to you, by phone or email as you prefer, to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
 ${isTodo(cfg.email) ? '' : `<p>Need us sooner? Email <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>.</p>`}
 <p><a class="btn btn-green" href="/">Back to the home page</a> <a href="/guides/">Read our guides</a></p></div>` }));
 

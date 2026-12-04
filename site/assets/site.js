@@ -47,6 +47,13 @@
     return r;
   }
 
+  // Carry the checker answers to the contact form in the URL (answers only, never personal details).
+  function contactLink(a, r) {
+    var q = ['type', 'to', 'issue', 'sale'].map(function (k) { return k + '=' + encodeURIComponent(a[k]); });
+    q.push('result=' + encodeURIComponent(r.title));
+    return '/contact/?' + q.join('&');
+  }
+
   Array.prototype.forEach.call(forms, function (form) {
     var box = form.parentNode.querySelector('.ck-result');
     var err = form.querySelector('.ck-error');
@@ -62,7 +69,8 @@
       var r = result(a);
       box.className = 'ck-result ck-' + r.level;
       box.innerHTML = '<h3>' + r.title + '</h3><p>' + r.text + '</p>' +
-        '<p class="ck-cta"><a class="btn btn-gold" href="/contact/">Book a free site visit</a> <button type="button" class="btn btn-ghost ck-again">Start again</button></p>' +
+        '<p class="ck-cta"><a class="btn btn-gold" href="' + contactLink(a, r) + '">Book a free site visit</a> <button type="button" class="btn btn-ghost ck-again">Start again</button></p>' +
+        '<p class="small">Your answers will be added to the booking form for you. Nothing is sent until you press send on that form.</p>' +
         '<p class="small">A guide only, based on the general binding rules for England. Your property may have other factors, such as a nearby sewer or protected site.</p>';
       box.hidden = false;
       box.querySelector('.ck-again').addEventListener('click', function () {
@@ -71,4 +79,44 @@
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
+})();
+
+// Contact form: phone or email (one is enough), and answers carried over from the checker.
+(function () {
+  var form = document.querySelector('.quote-form');
+  if (!form) return;
+  var phone = document.getElementById('f-phone');
+  var email = document.getElementById('f-email');
+  var err = document.getElementById('f-reach-error');
+  form.addEventListener('submit', function (e) {
+    if (!phone.value.trim() && !email.value.trim()) {
+      e.preventDefault();
+      err.hidden = false;
+      phone.focus();
+    }
+  });
+  [phone, email].forEach(function (el) { el.addEventListener('input', function () { err.hidden = true; }); });
+
+  var p = new URLSearchParams(window.location.search);
+  if (!p.get('result')) return;
+  var L = {
+    type: { septic: 'Septic tank', plant: 'Treatment plant', cesspit: 'Cesspit', unsure: 'Not sure' },
+    to: { stream: 'A stream or river', ditch: 'A ditch', ground: 'Into the ground', unsure: 'Not sure' },
+    issue: { yes: 'Yes', no: 'No' },
+    sale: { yes: 'Yes', no: 'No' }
+  };
+  function lab(k) { var v = p.get(k); return (L[k] && L[k][v]) || 'Not answered'; }
+  var summary = 'From the septic tank checker. Has: ' + lab('type') + '. Goes to: ' + lab('to') +
+    '. Problems: ' + lab('issue') + '. Buying or selling soon: ' + lab('sale') + '. Result shown: ' + p.get('result').slice(0, 120) + '.';
+  var msg = document.getElementById('f-msg');
+  if (!msg.value) msg.value = summary + '\n\n';
+  document.getElementById('f-checker-note').hidden = false;
+  var need = document.getElementById('f-need');
+  var t = p.get('type'), to = p.get('to');
+  var pick = t === 'cesspit' ? 'Cesspit replacement'
+    : t === 'unsure' || to === 'unsure' ? 'Not sure'
+    : t === 'septic' && (to === 'stream' || to === 'ditch') ? 'Septic tank replacement'
+    : to === 'ground' && p.get('issue') === 'yes' ? 'Drainage field'
+    : p.get('sale') === 'yes' ? 'Survey for a house sale' : null;
+  if (pick) Array.prototype.forEach.call(need.options, function (o) { if (o.text === pick) need.value = o.value; });
 })();

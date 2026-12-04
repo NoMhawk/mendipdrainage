@@ -2,7 +2,26 @@
 
 Researched 24 November 2026. Facts are from each firm's own website or directory listing at that date. Re-check before quoting anything.
 
-> **Note (25 Nov 2026):** this research was done when the base was Yeovil. The base is now Wells. Rich to update: re-run the competitor-researcher agent for firms around Wells, Cheddar, Glastonbury, Shepton Mallet and Bath.
+> **Note:** the table below "Local and regional" was researched on 24 Nov 2026, when the base was Yeovil. The Wells section was added on 4 Dec 2026.
+
+## Wells area: what Google shows (checked 4 Dec 2026)
+
+Searches run in a UK browser on 4 Dec 2026. Results vary by searcher location, so treat this as a snapshot.
+
+**"septic tank replacement wells somerset"**
+- Map pack: Wessex Waste Disposal Ltd (Street, 5.0 from 21 reviews, "15+ years in business"), Steve Parker Services Ltd (Yeovil, 4.7 from 7), West Country Drainage Services Ltd (Saltmoor, 4.9 from 53). West Country Drainage and St Michaels Groundworks (Bristol) also paid for sponsored map slots.
+- Organic: **mendipdrainage.com home page was result 1.** Then septictankssomerset.co.uk, Checkatrade's Somerset septic tank installation page (shows "expect to pay £7,343 to £14,410", average £10,260, which is in line with our published range), a Somerset installer's Facebook page, Yenstone Walling (septic tanks as part of groundworks), Drainability, MTM Drains, The Drain Specialists and Steve Parker Services.
+
+**"septic tank installer near Cheddar"**
+- Map pack: West Country Drainage (Saltmoor), Steve Parker Services (Yeovil), AJC Drainage Ltd (Frome, 2.9 from 9).
+- Organic: septictank.org.uk (a thin national town page for Cheddar), Checkatrade, The Drain Specialists, septictankssomerset.co.uk, MTM Drains, Drainability, D. Duddridge Services (Taunton), bristol-drains.co.uk, tankcheck.co.uk. **Our Cheddar page was not on page 1.**
+
+What this tells us:
+1. Nobody in the map pack is based in Wells. The nearest is Wessex Waste in Street. The pack is won with a Google Business Profile, which we do not have (Rich cannot list at an address).
+2. West Country Drainage (Saltmoor, near Langport) is the firm to beat: top of the map pack on both searches and paying for ads.
+3. The organic results are county-wide pages ("Somerset septic tank") from firms across the South West, plus directories. Nobody has a real Wells or Cheddar page. Our town pages are the opening, but they need time and links to rank.
+4. Checkatrade's published Somerset price range matches ours, which supports our figures.
+5. Phone numbers are on every competing result. We show none (Rich's choice); watch whether that costs enquiries.
 
 ## Local and regional (within an hour of Yeovil, researched 24 Nov 2026)
 
@@ -49,4 +68,4 @@ Researched 24 November 2026. Facts are from each firm's own website or directory
 
 ## Rich to update
 - Check each local firm's prices by asking for quotes (mystery shop) once the business is set up.
-- Add any firms found in the Google Maps pack for "septic tank replacement Yeovil".
+- Re-run the two Google searches above every month or so, and note when our town pages appear.

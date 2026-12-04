@@ -191,7 +191,7 @@ thead th { background: var(--stone); color: var(--green); }
 .ck-q label { display: flex; gap: .55rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; margin: .35rem 0; cursor: pointer; }
 .ck-q label:has(input:checked) { border-color: var(--green); box-shadow: 0 0 0 2px var(--green) inset; }
 .ck-q input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; }
-.ck-error { color: #B5432F; font-weight: 600; }
+.ck-error, .form-error { color: #B5432F; font-weight: 600; }
 .ck-result { margin-top: 1.25rem; background: #fff; border-radius: 12px; padding: 1rem 1.25rem; border-left: 6px solid var(--water); }
 .ck-result h3 { margin: .2rem 0 .4rem; font-size: 1.3rem; }
 .ck-result.ck-bad { border-left-color: #B5432F; } .ck-result.ck-bad h3 { color: #B5432F; }
