@@ -523,7 +523,8 @@ ${formReady ? '' : '<p class="small notice">Online form coming soon. Please emai
   const body = `<div class="wrap two-col content">
 <div>${form}</div>
 <div>
-<h2>Prefer email?</h2>
+<h2>Prefer to call or email?</h2>
+${isTodo(cfg.phone) ? '' : `<p>Call <a href="tel:${esc(cfg.phoneTel)}">${esc(cfg.phone)}</a></p>`}
 ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>`}
 <p>${esc(cfg.hours)}</p>
 <h2>What happens next</h2>
@@ -557,7 +558,7 @@ ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.emai
 write('/thank-you/index.html', page({ path: '/thank-you/', areas, noindex: true, title: 'Thank you | ' + cfg.brand, description: 'Thanks for your enquiry.', h1: 'Thank you',
   lead: 'We have your details and will get back to you soon.',
   body: `<div class="wrap content"><h2>What happens next</h2><ol><li>We get back to you, by phone or email as you prefer, to ask a few questions.</li><li>We book a free site visit at a time that suits you.</li><li>You get a fixed written quote.</li></ol>
-${isTodo(cfg.email) ? '' : `<p>Need us sooner? Email <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>.</p>`}
+${isTodo(cfg.email) ? '' : `<p>Need us sooner? ${isTodo(cfg.phone) ? '' : `Call <a href="tel:${esc(cfg.phoneTel)}">${esc(cfg.phone)}</a> or e`}${isTodo(cfg.phone) ? 'E' : ''}mail <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>.</p>`}
 <p><a class="btn btn-green" href="/">Back to the home page</a> <a href="/guides/">Read our guides</a></p></div>` }));
 
 // ---------- 404 ----------

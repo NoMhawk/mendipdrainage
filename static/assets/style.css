@@ -32,7 +32,7 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 2rem 0 .75rem; }
 .site-header { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 5; }
 .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
 .logo { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; }
-.logo-mark { width: 40px; height: 40px; }
+.logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
 .logo-text strong { font-size: 1.35rem; letter-spacing: .01em; }
 .logo-text small { font-size: .62rem; letter-spacing: .32em; color: var(--gold-light); margin-top: 3px; }
@@ -42,6 +42,8 @@ h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 2rem 0 .75rem; }
 .nav a:hover, .nav a[aria-current] { background: rgba(255,255,255,.12); color: #fff; }
 .nav-toggle, .nav-button { display: none; }
 .header-cta { white-space: nowrap; }
+.header-phone { color: #fff; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.header-phone:hover { color: var(--gold-light); }
 
 /* Buttons */
 .btn { display: inline-block; padding: .7rem 1.15rem; border-radius: 8px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
@@ -134,13 +136,18 @@ thead th { background: var(--stone); color: var(--green); }
 .mobile-call { display: none; }
 
 /* Responsive */
+/* The header has room for the phone number only on wide screens. Narrower screens get it in the call band, footer and mobile call bar. */
+@media (max-width: 1399px) { .header-phone { display: none; } }
+@media (max-width: 1220px) { .nav a { padding: .5rem .4rem; font-size: .9rem; } .header-inner { gap: .6rem; } }
 @media (max-width: 1080px) {
   .header-cta { display: none; }
   .nav-button { display: inline-block; color: #fff; border: 2px solid rgba(255,255,255,.5); padding: .4rem .8rem; border-radius: 6px; cursor: pointer; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 68px; background: var(--green-dark); flex-direction: column; padding: .5rem 1rem 1rem; }
   .nav-toggle:checked ~ .nav { display: flex; }
   .two-col, .footer-grid { grid-template-columns: 1fr; }
-  .mobile-call { display: block; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 6; text-align: center; background: var(--gold); color: var(--ink); font-weight: 700; padding: .85rem; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .mobile-call { display: flex; gap: .5rem; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 6; }
+  .mobile-call a { flex: 1; text-align: center; background: var(--gold); color: var(--ink); font-weight: 700; padding: .85rem; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .mobile-call a[href^="tel:"] { background: var(--green); color: #fff; }
 }
 @media print { .site-header, .mobile-call, .cta-band, .site-footer { display: none; } }
 

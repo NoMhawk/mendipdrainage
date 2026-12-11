@@ -1,5 +1,7 @@
 // HTML shell, header, footer and shared building blocks.
 const cfg = require('./config');
+// Version stamp for style.css: /assets/ is cached for 7 days, so a changed stylesheet needs a new URL.
+const CSS_VERSION = require('crypto').createHash('sha256').update(require('fs').readFileSync(require('path').join(__dirname, '..', 'static', 'assets', 'style.css'))).digest('hex').slice(0, 10);
 
 const isTodo = (v) => !v || String(v).startsWith('TODO');
 const esc = (s) => String(s)
@@ -7,12 +9,16 @@ const esc = (s) => String(s)
 const gbp = (n) => '£' + Number(n).toLocaleString('en-GB');
 const abs = (p) => cfg.url + p;
 
-// Main call to action. No phone number on the site (Rich's choice): everything goes to the contact form.
+// Main call to action is the contact form. The phone number (added 11 Dec 2026) sits beside it.
 function ctaHref() {
   return '/contact/';
 }
 function ctaLabel() {
   return 'Get a free quote';
+}
+function phoneLink(cls = '', label = cfg.phone) {
+  if (isTodo(cfg.phone)) return '';
+  return `<a${cls ? ` class="${cls}"` : ''} href="tel:${esc(cfg.phoneTel)}">${esc(label)}</a>`;
 }
 
 const NAV = [
@@ -37,6 +43,7 @@ function header(path) {
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="${esc(cfg.brand)} home">${LOGO}<span class="logo-text"><strong>${esc(cfg.brand.split(' ')[0])}</strong><small>DRAINAGE</small></span></a>
     <nav aria-label="Main"><input type="checkbox" id="nav-toggle" class="nav-toggle"><label for="nav-toggle" class="nav-button">Menu</label><ul class="nav">${links}</ul></nav>
+    ${phoneLink('header-phone', 'Call ' + cfg.phone)}
     <a class="btn btn-gold header-cta" href="${ctaHref()}">${ctaLabel()}</a>
   </div>
 </header>`;
@@ -51,6 +58,7 @@ function footer(areas) {
       <p class="footer-brand">${esc(cfg.brand)}</p>
       <p>${esc(cfg.tagline)} Septic tank replacement and sewage treatment plants across Wells, the Mendips and Somerset.</p>
       <p><a class="btn btn-gold" href="${ctaHref()}">${ctaLabel()}</a></p>
+      ${isTodo(cfg.phone) ? '' : `<p>Call ${phoneLink()}</p>`}
       ${isTodo(cfg.email) ? '' : `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>`}
       <p>${esc(cfg.hours)}</p>
     </div>
@@ -91,7 +99,7 @@ function footer(areas) {
     <p>Rules on this site apply to England. Regulation content last checked against GOV.UK on ${new Date(cfg.lastReviewed).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
   </div>
 </footer>
-<a class="mobile-call" href="${ctaHref()}">${ctaLabel()}</a>`;
+<div class="mobile-call">${phoneLink('', 'Call us')}<a href="${ctaHref()}">${ctaLabel()}</a></div>`;
 }
 
 function breadcrumbHtml(crumbs) {
@@ -126,6 +134,7 @@ function businessSchema(areas) {
     priceRange: `${gbp(cfg.prices.surveyFrom)}–${gbp(cfg.prices.replacementTypicalHigh)}`,
   };
   if (!isTodo(cfg.email)) s.email = cfg.email;
+  if (!isTodo(cfg.phone)) s.telephone = cfg.phoneTel;
   return s;
 }
 
@@ -155,7 +164,7 @@ function faqHtml(faqs, heading = 'Common questions') {
 }
 
 function ctaBand(text = 'Get a fixed, written quote') {
-  return `<section class="cta-band"><div class="wrap"><h2>${text}</h2><p>Free site visit across Wells and an hour around. We tell you straight what you need, what it costs and how long it takes.</p><p><a class="btn btn-gold" href="/contact/">Book a free site visit</a> <a class="btn btn-ghost" href="${ctaHref()}">${ctaLabel()}</a></p></div></section>`;
+  return `<section class="cta-band"><div class="wrap"><h2>${text}</h2><p>Free site visit across Wells and an hour around. We tell you straight what you need, what it costs and how long it takes.</p><p><a class="btn btn-gold" href="/contact/">Book a free site visit</a> ${isTodo(cfg.phone) ? `<a class="btn btn-ghost" href="${ctaHref()}">${ctaLabel()}</a>` : phoneLink('btn btn-ghost', 'Call ' + cfg.phone)}</p></div></section>`;
 }
 
 function relatedHtml(links, heading = 'Related') {
@@ -192,7 +201,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_VERSION}">
 ${allSchema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>

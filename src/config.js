@@ -11,7 +11,9 @@ module.exports = {
   baseSlug: 'wells',                   // slug of the base town in src/data/areas.js
   region: 'Somerset',
 
-  // No phone number on the site, by Rich's choice (30 Nov 2026). Contact is the form and email only.
+  // Phone added 11 Dec 2026 at Rich's request (Rich's mobile). Shown in the header, footer, mobile call bar, contact and thank-you pages and the business schema.
+  phone: '07817 976703',
+  phoneTel: '+447817976703',
   email: 'hello@mendipdrainage.com',   // Cloudflare Email Routing forwards this (and every other address on the domain) to Rich's Gmail.
   formAction: 'https://api.web3forms.com/submit', // Web3Forms (free, 250 a month). Account: hello@mendipdrainage.com (2 Dec 2026), so Gmail replies come from hello@mendipdrainage.com. Old account mendipdrainage@richietaylor.net no longer used.
   formKey: '7623f719-771d-4adb-92fb-1f2abd59ce7c', // Web3Forms access key. Public by design (it only lets people send to Rich's inbox).
