@@ -39,9 +39,9 @@ Home sellers, buyers, rural homeowners, self-builders, small developers, estate 
 ## Business details (all Rich to update before launch)
 - Registered company name and number: NOT DECIDED
 - Phone: 07817 976703 (Rich's mobile), added 11 Dec 2026 at Rich's request. Before that there was no phone (Rich's choice, 30 Nov 2026). Contact is the phone, the form and hello@mendipdrainage.com.
-- Email: NOT DECIDED
+- Email: hello@mendipdrainage.com (Cloudflare Email Routing to Rich's Gmail; replies sent as hello@ via SMTP2GO).
 - Address / service base: Wells (exact address NOT DECIDED; may not show if run from home)
-- Domain: mendipdrainage.com (unregistered on 25 Nov 2026; Rich to buy, plus mendipdrainage.co.uk if free)
+- Domain: mendipdrainage.com (bought on Cloudflare, 25 Nov 2026). Rich to update: mendipdrainage.co.uk if free.
 - Insurance and guarantee terms: not shown on the site, by Rich's choice (4 Dec 2026). Do not add or imply them.
 - Accreditations: NOT DECIDED
 - Prices: draft ranges in `src/config.js`, to be confirmed by Rich

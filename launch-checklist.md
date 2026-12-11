@@ -25,7 +25,7 @@ Everything Rich needs to do or decide before the site goes live. Tick as you go.
 - [ ] ICO data protection fee registration; update the privacy page.
 
 ## Website
-- [x] Contact form: Web3Forms (free, 250 enquiries a month), account mendipdrainage@richietaylor.net, set up 26 Nov 2026. Enquiries are emailed there, then on to Gmail. After sending, visitors land on /thank-you/.
+- [x] Contact form: Web3Forms (free, 250 enquiries a month), set up 26 Nov 2026; account moved to hello@mendipdrainage.com on 2 Dec 2026 (new key in `src/config.js`). Enquiries go to hello@, which forwards to Gmail. After sending, visitors land on /thank-you/.
 - [x] Competitor research for the Wells area added to `research/competitors.md` (4 Dec 2026). Our home page was result 1 for "septic tank replacement wells somerset".
 - [x] Phosphate catchment checked for all 30 towns against Natural England's nutrient neutrality data (4 Dec 2026). Cheddar, Burnham and Weston are outside; Wedmore and Bridgwater towns are outside with some nearby villages inside. Bridgwater was wrongly marked as inside, now fixed.
 - [x] Road miles for every town checked with OpenStreetMap routing and fixed in `src/data/areas.js` (4 Dec 2026). 22 of 29 changed, mostly by 1 or 2 miles; Taunton was 32, now 28.

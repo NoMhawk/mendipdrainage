@@ -1,8 +1,10 @@
-# Soakaway project: onboarding guide
+# Mendip Drainage: onboarding guide
 
 This folder is the workspace for a local business website. The business replaces old septic tanks with modern sewage treatment plants, for homes within about an hour of Wells, Somerset. Brand: Mendip Drainage (mendipdrainage.com). The site is built to win local search traffic, with many SEO subpages.
 
 ## Read first
+Start with `HANDOVER.md`: current state, the decisions so far (with dates), open tasks and gotchas. Update it when a decision changes.
+
 Before any job, read `brand/brand-context.md`. It covers what the business is, who it's for, the brand, the content rules and the privacy rules. If something is marked **NOT DECIDED** or **Rich to update**, ask Rich. Never guess.
 
 Other key files:
@@ -47,6 +49,7 @@ Other key files:
 - Before adding a page, check `seo/keyword-map.md` so it doesn't target a keyword another page already owns. Add the new page to the map.
 - Each town page needs its own `local` paragraph and real villages. Never copy one town's text to another.
 - After a page goes live, request indexing in Google Search Console.
+- Log every live page change in the project's Search Console edit log (`/mnt/project-files/search-console/edit-log.md` in the Claude project): date, page, what changed, target query. Don't re-edit a page changed in the last 6 weeks without checking it.
 
 ## Agents
 Agents live in `.claude/agents/`:

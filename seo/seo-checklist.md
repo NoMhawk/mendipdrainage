@@ -33,7 +33,7 @@
 - Google picks up a new icon on its own schedule, often a few weeks. Requesting indexing of the home page can speed it up.
 
 ## Local SEO
-- Business name, area and website identical to the Google Business Profile. No phone number on the site (Rich's choice, 30 Nov 2026).
+- Business name, area and website identical to the Google Business Profile. Phone 07817 976703 must match the Google Business Profile exactly (re-added 11 Dec 2026; it was removed 30 Nov, so ignore older notes saying "no phone").
 - Town pages name the council, river or catchment, real nearby villages and the distance from Wells.
 - Get links from local sources: estate agents, conveyancers, parish newsletters, local business directories, suppliers' "find an installer" pages.
 
