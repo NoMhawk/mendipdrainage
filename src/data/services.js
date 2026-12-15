@@ -66,7 +66,7 @@ module.exports = [
     keyword: 'sewage treatment plant installation',
     title: 'Sewage Treatment Plant Installation | Somerset & Dorset',
     description: 'Sewage treatment plant installation across Wells, the Mendips and Somerset. Correctly sized BS EN 12566 plants from leading makers, installed and signed off.',
-    h1: 'Sewage treatment plant installation',
+    h1: 'Sewage treatment plant installation in Somerset',
     lead: 'A sewage treatment plant cleans your waste water to a standard that can go to a flowing stream or a drainage field. We size it properly, install it, wire it up through a registered electrician, and hand you the paperwork.',
     glance: [
       ['Plant only', `about ${gbp(p.plantOnlyLow)} to ${gbp(p.plantOnlyHigh)} for a house-sized unit`],
@@ -114,9 +114,9 @@ module.exports = [
   {
     slug: 'septic-tank-to-treatment-plant',
     keyword: 'septic tank to treatment plant conversion',
-    title: 'Septic Tank to Treatment Plant Conversion | ' + cfg.brand,
-    description: 'Can you convert your septic tank to a treatment plant? When a conversion unit works, when it does not, and when full replacement is the better choice.',
-    h1: 'Converting a septic tank to a treatment plant',
+    title: 'Septic Tank Conversion Units: Upgrade to a Treatment Plant',
+    description: 'Septic tank conversion units turn an old tank into a treatment plant. When a conversion works, when the rules rule it out, and when a new plant is the better buy.',
+    h1: 'Septic tank conversion: turning a septic tank into a treatment plant',
     lead: 'Conversion units fit inside an existing septic tank and turn it into a treatment plant. They suit some sites. But the rules on watercourse discharges are strict, so check before you buy one.',
     glance: [
       ['Good for', 'Sound tanks discharging to ground'],
@@ -125,7 +125,18 @@ module.exports = [
       ['First step', 'A survey of the existing tank'],
     ],
     sections: [
-      { h2: 'What is a conversion unit?', html: `<p>A conversion (or retrofit) unit is a kit that sits inside an old septic tank and adds air and extra treatment, turning it into something close to a treatment plant. It means less digging than a full replacement.</p>` },
+      { h2: 'What is a septic tank conversion unit?', html: `<p>A septic tank conversion unit (also called a retrofit unit) is a kit that sits inside an old septic tank. It adds air and extra treatment, turning the tank into something close to a sewage treatment plant. It means less digging than a full replacement, because the old tank stays in the ground.</p>
+<p>Several makers sell them. What matters is not the brand but whether the unit is certified for your tank and your discharge, and whether your tank is sound enough to take it.</p>` },
+      { h2: 'Conversion unit or new treatment plant?', html: `
+<table>
+<thead><tr><th></th><th>Conversion unit</th><th>New treatment plant</th></tr></thead>
+<tbody>
+<tr><td>Old tank</td><td>Stays in use, so it must be sound and watertight</td><td>Emptied, then removed or filled in</td></tr>
+<tr><td>Digging</td><td>Less</td><td>A new hole for the plant</td></tr>
+<tr><td>Discharge to a stream or ditch</td><td>Only acceptable in limited cases (see below)</td><td>Allowed to a stream that flows all year, if the other rules are met</td></tr>
+<tr><td>For a house sale</td><td>Buyers' solicitors may ask for proof it meets the standard</td><td>Clear paperwork: certified plant, building control sign-off</td></tr>
+<tr><td>Cost</td><td>Often less up front</td><td>Typically ${gbp(p.replacementTypicalLow)} to ${gbp(p.replacementTypicalHigh)} all in for a house</td></tr>
+</tbody></table>` },
       { h2: 'The rule you need to know', fig: { src: 'before-after.svg', alt: 'Before: an old septic tank sending dirty liquid into a ditch, marked not allowed. After: a new treatment plant sending clean water to a flowing stream, marked allowed.', caption: 'The most common upgrade: old septic tank to ditch, replaced by a treatment plant to a flowing stream.' }, html: `
 <p>The general binding rules for discharges to surface water say a retrofit system inside an existing septic tank is only acceptable if it was installed <strong>before 2007</strong>. Any reedbed or secondary treatment unit fitted after a septic tank must meet the relevant British Standard. If it doesn't, you have to upgrade to a treatment plant or apply for a permit.</p>
 <p>In practice, if your tank discharges to a stream or ditch, a new conversion unit is unlikely to be the answer unless it is a certified system that meets the standard. Check with the maker and the Environment Agency before you pay for one.</p>` },
@@ -300,7 +311,9 @@ module.exports = [
 <li>The septic tank fills up quickly or drains back up</li>
 <li>Water pooling near the tank outlet</li>
 </ul>` },
-      { h2: 'If your ground does not drain', html: `<p>Heavy clay is common in parts of Somerset. If your percolation test fails, a drainage field may not work. Options include a treatment plant discharging to a flowing watercourse, or a drainage mound. We will tell you what the test shows and what it means.</p>` },
+      { h2: 'Drainage mounds: when your ground does not drain', html: `<p>Heavy clay is common in parts of Somerset, and on the Levels the water table can sit close to the surface for months. If your percolation test fails, or the trial hole fills with water, a normal drainage field may not work.</p>
+<p>A <strong>drainage mound</strong> is a drainage field built up above the natural ground, in a raised bed of suitable soil, so the liquid has enough depth to be cleaned before it reaches the wet ground below. The general binding rules allow one if it is built to BS 6297:2007 and is <strong>not in a floodplain</strong>. Since 23 July 2026 the rules also allow "engineered ground", again built to BS 6297:2007 and not in a floodplain, where the percolation value (Vp) is at least 15.</p>
+<p>The other option is a treatment plant discharging to a stream or river that flows all year. We will tell you what the test shows and which route fits your site. These rules are for England.</p>` },
     ],
     faqs: [
       { q: 'How big does a drainage field need to be?', a: 'It depends on the soil and the number of people. Approved Document H gives a formula based on the percolation result. A typical house field is tens of square metres of trenches.' },
@@ -373,9 +386,9 @@ module.exports = [
   {
     slug: 'phosphate-credits-somerset',
     keyword: 'phosphate credits Somerset',
-    title: 'Phosphate Credits & Septic Tank Upgrades in Somerset',
-    description: 'How Somerset\'s phosphate rules affect septic tanks. Some homeowners may qualify for a funded upgrade. Honest advice on your options in the Somerset Levels catchment.',
-    h1: 'Septic tanks and phosphate credits in Somerset',
+    title: 'Phosphate Credits Somerset: Septic Tank Upgrades Explained',
+    description: 'Phosphate credits in Somerset, in plain English: which areas and rivers are covered, how a free septic tank upgrade works, and what to check before you sign.',
+    h1: 'Phosphate credits in Somerset and your septic tank',
     lead: 'Somerset\'s phosphate problem has created schemes that pay to upgrade old septic tanks. Some homeowners may get an upgrade funded. Here is how it works, in plain English, and how to find out if it applies to you.',
     glance: [
       ['Where', 'Somerset Levels and Moors catchment'],
@@ -386,7 +399,28 @@ module.exports = [
     sections: [
       { h2: 'Why phosphates matter here', html: `<p>The Somerset Levels and Moors is a Ramsar site, an internationally important wetland. Too much phosphorus in the rivers that feed it harms wildlife. Since 2020, new housing in the catchment has had to be "nutrient neutral", meaning it must not add phosphorus overall.</p>` },
       { h2: 'Where septic tanks come in', html: `<p>Old septic tanks and poor treatment plants release phosphorus. Upgrading them reduces it. Natural England and the Environment Agency have advised that upgrading some existing septic tanks and treatment plants can create "phosphate credits", which developers can then use to get planning permission for new homes.</p>
-<p>Somerset Council runs its own phosphate credit scheme, and lists approved third-party providers. At least one local firm offers free upgrades to eligible homeowners in the Parrett, Tone, Brue and Axe catchments, in return for the credits.</p>` },
+<p>Somerset Council runs its own phosphate credit scheme, and lists approved third-party providers. At least one local firm offers free upgrades to eligible homeowners in the Parrett, Tone, Brue and Axe catchments, in return for the credits.</p>
+<p>Credits are bought and sold between the people who create them and the developers who need them. You may see this called phosphate trading or phosphate mitigation. We are an installer, not a credit provider: we do not buy or sell credits.</p>` },
+      { h2: 'Phosphate credits by area: Mendip, Sedgemoor, South Somerset and Taunton', html: `
+<p>Since April 2023 the old district councils (Mendip, Sedgemoor, South Somerset, and Somerset West and Taunton) have been part of one council, Somerset Council. So whichever old district you are in, the council scheme is the same one. Parts of Mendip, Sedgemoor and South Somerset, and Taunton and the Tone valley, drain to the Levels. What matters is which river your property drains to. Here is what Natural England's nutrient neutrality map showed at the centre of each town we cover, checked in December 2026:</p>
+<table>
+<thead><tr><th>River catchment</th><th>Towns inside the Somerset Levels and Moors catchment</th></tr></thead>
+<tbody>
+<tr><td>River Brue</td><td><a href="/areas/wells/">Wells</a>, <a href="/areas/glastonbury/">Glastonbury</a>, <a href="/areas/shepton-mallet/">Shepton Mallet</a>, <a href="/areas/street/">Street</a>, <a href="/areas/castle-cary/">Castle Cary</a>, <a href="/areas/bruton/">Bruton</a></td></tr>
+<tr><td>River Parrett (including the Yeo)</td><td><a href="/areas/yeovil/">Yeovil</a>, <a href="/areas/somerton/">Somerton</a>, <a href="/areas/langport/">Langport</a>, <a href="/areas/ilchester/">Ilchester</a>, <a href="/areas/martock/">Martock</a>, <a href="/areas/stoke-sub-hamdon/">Stoke-sub-Hamdon</a>, <a href="/areas/south-petherton/">South Petherton</a>, <a href="/areas/crewkerne/">Crewkerne</a>, <a href="/areas/milborne-port/">Milborne Port</a>, and <a href="/areas/sherborne/">Sherborne</a> over the Dorset border</td></tr>
+<tr><td>River Tone</td><td><a href="/areas/taunton/">Taunton</a></td></tr>
+<tr><td>Near the line</td><td><a href="/areas/bridgwater/">Bridgwater</a> and <a href="/areas/wedmore/">Wedmore</a> are just outside, but some villages nearby are inside</td></tr>
+</tbody></table>
+<p>Cheddar, Burnham-on-Sea, Frome, Wincanton and Weston-super-Mare were outside the catchment on the map. The "River Axe" nutrient area is the Axe on the Devon and Dorset border near Chard, not the Mendip Axe at Cheddar and Wedmore. Catchment lines do not follow town or district boundaries, so always check your exact property.</p>` },
+      { h2: 'Free septic tank upgrades in Somerset: what to check', html: `
+<p>Some schemes offer eligible homeowners in the catchment an upgrade at no cost to them, paid for by the credits. If you are offered one, check:</p>
+<ul>
+<li>Who will own the new plant, and who pays to service and empty it</li>
+<li>Whether there is a legal agreement on your property, and for how long</li>
+<li>How long it will take, especially if you are selling</li>
+<li>Whether you can choose the system and where it goes</li>
+</ul>
+<p>Not every home qualifies, and nothing here is a promise that yours will.</p>` },
       { h2: 'Does it apply to me?', html: `
 <p>Maybe. Eligibility depends on where your property is, what system you have, and where it discharges. Natural England's advice says some systems, for example certain ones that already discharge to ground, cannot create credits.</p>
 <ul>

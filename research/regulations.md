@@ -121,6 +121,7 @@ The Somerset Levels and Moors is a Ramsar site. Since 2020 new housing in its ca
 - Somerset Council lists third-party credit providers: https://somerset.gov.uk/planning-buildings-and-land/potential-third-party-phosphate-mitigation-schemes-in-the-somerset-levels-and-moors-catchment-area
 - WCI Group (Somerset) offers free septic tank upgrades to eligible homeowners in the Parrett, Tone, Brue and Axe catchments in return for the credits. WCI says the Parrett catchment covers south Somerset, which includes Yeovil.
 - Natural England / EA advice note: replacing some systems that discharge to ground cannot create credits. Eligibility is case by case.
+- Somerset Council replaced the four district councils (Mendip, Sedgemoor, South Somerset, Somerset West and Taunton) on 1 April 2023. People still search by old district name ("phosphate credits Mendip", "phosphate credits Sedgemoor"), so the phosphate page names them. Which towns are inside the catchment: `research/service-area.md`.
 - National policy is changing (Environmental Delivery Plans, water company upgrades by 2030). Check before writing about this.
 
 **Copy rule:** never promise a free upgrade. Say some homeowners may qualify for funded upgrades, and that we will tell them honestly if a scheme may suit them better than paying us.

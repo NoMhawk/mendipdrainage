@@ -13,13 +13,13 @@ Rule: **one main keyword per page.** Never build two pages that target the same 
 | `/` | septic tank replacement Somerset | septic tank replacement Mendip, treatment plant installer Somerset, off mains drainage Somerset. "Wells" is owned by `/areas/wells/` (changed 4 Dec 2026 to stop the two pages competing) | local commercial |
 | `/septic-tank-replacement/` | septic tank replacement | replace septic tank, septic tank upgrade, new septic tank, old septic tank replacement | commercial |
 | `/sewage-treatment-plant-installation/` | sewage treatment plant installation | treatment plant installer, package treatment plant, domestic sewage treatment plant, Klargester installer | commercial |
-| `/septic-tank-to-treatment-plant/` | septic tank to treatment plant conversion | convert septic tank to treatment plant, septic tank conversion unit, retrofit septic tank | commercial / research |
+| `/septic-tank-to-treatment-plant/` | septic tank conversion | septic tank conversion unit, septic tank to treatment plant conversion, convert septic tank to treatment plant, retrofit septic tank | commercial / research |
 | `/selling-a-house-with-a-septic-tank/` | selling a house with a septic tank | septic tank house sale, septic tank conveyancing, septic tank compliance certificate, septic tank buyer | commercial / research |
 | `/septic-tank-survey/` | septic tank survey | septic tank inspection, home buyer septic survey, drainage survey for house sale, septic tank compliance check | commercial |
-| `/drainage-field-installation/` | drainage field installation | soakaway for septic tank, septic tank soakaway replacement, leach field, percolation test | commercial |
+| `/drainage-field-installation/` | drainage field installation | soakaway for septic tank, septic tank soakaway replacement, drainage mound, leach field | commercial |
 | `/cesspit-replacement/` | cesspit replacement | replace cesspool with treatment plant, cesspit to treatment plant | commercial |
 | `/new-build-off-mains-drainage/` | off mains drainage for new builds | self build sewage treatment plant, barn conversion drainage, planning drainage strategy | commercial |
-| `/phosphate-credits-somerset/` | phosphate credits Somerset | nutrient neutrality septic tank, free septic tank upgrade Somerset, Somerset Levels phosphates | research / commercial |
+| `/phosphate-credits-somerset/` | phosphate credits Somerset | phosphate credits Mendip / Sedgemoor / South Somerset / Somerset West and Taunton, phosphate credits River Brue / Parrett / Tone, phosphate trading Somerset, free septic tank upgrade Somerset, nutrient neutrality septic tank | research / commercial |
 
 ## Explainer and tools
 
@@ -53,7 +53,7 @@ Rule: **one main keyword per page.** Never build two pages that target the same 
 
 ## Location pages (`/areas/<town>/`)
 
-Main keyword pattern: **septic tank replacement [town]**. Supporting: "treatment plant installation [town]", "septic tank [town]", "off mains drainage [town]".
+Main keyword pattern: **septic tank replacement [town]**. Supporting: "sewage treatment plant installers [town]", "septic tank installation [town]", "treatment plant replacement [town]", "septic tank [town]". (Title changed 15 Dec 2026 to name both, from Search Console queries.)
 
 One page per town in `research/service-area.md` (30 towns, within an hour of Wells), plus county hubs:
 - `/areas/` (hub, "areas we cover"; no money keyword, the home page owns "septic tank replacement Somerset")
@@ -80,3 +80,16 @@ One page per town in `research/service-area.md` (30 towns, within an hour of Wel
 2. "selling a house with a septic tank" + town names (high intent, time-pressured buyers).
 3. "septic tank replacement cost" (nobody publishes prices).
 4. "phosphate credits Somerset" for homeowners (only WCI and the council rank).
+
+## Search Console check, 15 December 2026
+
+First 3 weeks of data (24 Nov to 13 Dec 2026): 5,600 impressions, 5 clicks, average position 69. 63 pages indexed. **0 external links** (Links report).
+
+What it shows:
+- **Closest to page 1:** the phosphate cluster (positions 17 to 30): "phosphate credits mendip / sedgemoor / south somerset / somerset west taunton", river names (Tone, Parrett, Brue). Town niche queries: "septic tanks and treatment plants gillingham" (19), "new treatment plant in taunton" (14).
+- **Most impressions, far from page 1:** national head terms ("septic tank replacement" 88, "septic tank replacement cost" 81, "general binding rules" 86). These need links and time, not more copy.
+- **People search "installers", "installation" and "conversion"** more than our page titles said. Town titles and the conversion page were changed to match.
+- **Out of area noise:** many Hampshire, Surrey and south Dorset queries ("general binding rules in Winchester", "septic tank conversion in Havant"). Not chased: outside the service area.
+- **Emptying queries** ("septic tank emptying yeovil"): not chased, we don't empty.
+
+Re-check in late January 2027: compare positions for the queries above.
