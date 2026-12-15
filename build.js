@@ -287,6 +287,8 @@ ${ctaBand(s.cta)}`;
   const faqs = [
     { q: 'Why don\'t other firms publish prices?', a: 'Every site is different, so a fixed price needs a visit. But ranges help you plan, so we publish ours and then give a fixed written quote after a free site visit.' },
     { q: 'Is VAT included?', a: 'Our ranges include VAT. Your written quote will show it clearly.' },
+    { q: 'How much does it cost to move a septic tank?', a: `An old tank is rarely dug up and moved. In practice "moving" it means putting a new system in the new spot, usually a treatment plant, with new pipework to it, and emptying and filling in the old tank. So budget much the same as a replacement: typically ${gbp(p.replacementTypicalLow)} to ${gbp(p.replacementTypicalHigh)} for a house, more if the new spot needs a long pipe run or a pump. A new spot must still meet the distance rules, such as a septic tank at least 7m from the house.` },
+    { q: 'How much is a new septic tank or treatment plant on its own?', a: `The treatment plant unit alone is about ${gbp(p.plantOnlyLow)} to ${gbp(p.plantOnlyHigh)}. Most of the cost of a job is the digging, pipework, power, drainage and paperwork, which is why a full replacement typically comes to ${gbp(p.replacementTypicalLow)} to ${gbp(p.replacementTypicalHigh)}.` },
     { q: 'Are there grants?', a: 'There is no general national grant. In parts of Somerset, phosphate credit schemes may fund upgrades for some homeowners. See our phosphate credits page.' },
   ];
   const body = `
@@ -411,7 +413,7 @@ ${CATCH[a.catchment](a)}
 ${a.catchmentNote ? `<p>${esc(a.catchmentNote)}</p>` : ''}
 ${a.catchment === 'edge' ? `<p>If you are planning a new home or conversion, or hoping for a funded upgrade, check your exact property with ${esc(a.council)}, or see <a href="/phosphate-credits-somerset/">how the Somerset schemes work</a>. The Environment Agency's general binding rules apply in full either way, as they do everywhere in England.</p>` : ''}
 <p>Building regulations approval for a new treatment plant or septic tank goes through <a href="${a.councilUrl}" rel="noopener">${esc(a.council)}</a> building control or a registered building control approver. We prepare and submit the application as part of the job.</p></section>
-<section><h2>What we do in ${esc(a.name)}</h2>
+<section><h2>Septic tank and treatment plant installation in ${esc(a.name)}</h2>
 <ul>
 <li><a href="/septic-tank-replacement/">Septic tank replacement</a>: old or non-compliant tanks out, compliant systems in</li>
 <li><a href="/sewage-treatment-plant-installation/">Sewage treatment plant installation</a>, correctly sized</li>
@@ -426,11 +428,13 @@ ${faqHtml(faqs)}
 <aside class="related"><h2>Nearby areas</h2><ul class="area-pills">${near.map(n => `<li><a href="/areas/${n.slug}/">${esc(n.name)}</a></li>`).join('')}</ul></aside>
 </div>
 ${ctaBand(`Free site visit in ${esc(a.name)}`)}`;
-  const title = `Septic Tank Replacement ${a.name} | ${cfg.brand}`.length <= 62 ? `Septic Tank Replacement ${a.name} | ${cfg.brand}` : `Septic Tank Replacement ${a.name} | ${cfg.brandShort}`;
+  // Title names both what people search for locally: "septic tank replacement [town]" and "treatment plant installers [town]" (Search Console, Dec 2026).
+  const longTitle = `Septic Tank Replacement & Treatment Plant Installers ${a.name}`;
+  const title = longTitle.length <= 65 ? longTitle : `Septic Tank Replacement & Treatment Plants ${a.name}`;
   add(pth, page({
     path: pth, areas, title,
     description: `Septic tank replacement and treatment plants in ${a.name} and villages like ${a.villages[0]}. ${cfg.baseTown}-based team, free site visit, fixed written quotes.`,
-    h1: `Septic tank replacement in ${a.name}`,
+    h1: `Septic tank replacement and treatment plants in ${a.name}`,
     lead: isBase ? 'Wells is our home. We replace old septic tanks with modern treatment plants across the city and the Mendip villages around it, with a free site visit and a fixed written quote.' : `We replace old and failing septic tanks with modern treatment plants in ${a.name} and the surrounding villages, about ${a.miles} miles from our ${cfg.baseTown} base.`,
     body, crumbs, schema: [faqSchema(faqs)],
   }), isBase ? 0.9 : 0.7);
